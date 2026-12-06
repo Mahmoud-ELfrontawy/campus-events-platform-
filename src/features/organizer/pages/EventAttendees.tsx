@@ -7,11 +7,7 @@ import ModuleLayout from "../../../components/ModuleLayout";
 import StatusBadge from "../../../components/ui/StatusBadge";
 import { DEMO_ORGANIZER_ID, useCampusHub } from "../../../context/CampusHubContext";
 import { formatDate, formatDateTime } from "../../../utils/dateUtils";
-
-const links = [
-  { to: "/organizer", label: "My events", end: true },
-  { to: "/organizer/events/create", label: "Create event", end: true },
-];
+import { organizerLinks } from "../../../pages/Organizer";
 const pageSize = 8;
 
 export default function EventAttendees() {
@@ -44,7 +40,7 @@ export default function EventAttendees() {
   }, [selected]);
 
   if (!event || event.organizerId !== DEMO_ORGANIZER_ID) {
-    return <ModuleLayout title="Event Attendees" subtitle="View and manage students registered for this event." links={links}><EmptyState title="Event unavailable" description="This event does not exist or is not owned by the demo organizer." action={<Link className="text-link" to="/organizer">Return to my events</Link>} /></ModuleLayout>;
+    return <ModuleLayout title="Event Attendees" subtitle="View and manage students registered for this event." links={organizerLinks}><EmptyState title="Event unavailable" description="This event does not exist or is not owned by the demo organizer." action={<Link className="text-link" to="/organizer/events">Return to my events</Link>} /></ModuleLayout>;
   }
   const ownedEvent = event;
   const activeCount = event.registrations.filter((item) => item.status !== "Cancelled").length;
@@ -71,8 +67,8 @@ export default function EventAttendees() {
   }
 
   return (
-    <ModuleLayout title="Event Attendees" subtitle="View and manage students registered for this event." links={links}>
-      <Link to="/organizer" className="back-link"><ArrowLeft size={16} /> My events</Link>
+    <ModuleLayout title="Event Attendees" subtitle="View and manage students registered for this event." links={organizerLinks}>
+      <Link to="/organizer/events" className="back-link"><ArrowLeft size={16} /> My events</Link>
       <section className="attendee-event-summary">
         <div className="attendee-event-summary__top">
           <div><p className="attendee-event-summary__meta">{event.category} · {event.eventType}</p><h2 className="attendee-event-summary__title">{event.title}</h2><p className="attendee-event-summary__copy">{formatDate(event.date)} · {event.eventType === "Online" ? "Online" : event.location}</p></div>

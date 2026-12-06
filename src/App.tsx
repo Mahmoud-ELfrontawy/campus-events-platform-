@@ -10,6 +10,8 @@ import Home from "./pages/Home";
 import MyRegistrations from "./pages/MyRegistrations";
 import NotFound from "./pages/NotFound";
 import Organizer from "./pages/Organizer";
+import OrganizerMyEvents from "./pages/OrganizerMyEvents";
+import OrganizerProfile from "./pages/OrganizerProfile";
 import CreateEvent from "./features/organizer/pages/CreateEvent";
 import EditEvent from "./features/organizer/pages/EditEvent";
 import EventAttendees from "./features/organizer/pages/EventAttendees";
@@ -43,6 +45,9 @@ export default function App() {
         <Route path="/register" element={<Register />} />
         <Route path="/my-registrations" element={<MyRegistrations />} />
         <Route path="/organizer" element={<Organizer />} />
+        <Route path="/organizer/dashboard" element={<Organizer />} />
+        <Route path="/organizer/events" element={<OrganizerMyEvents />} />
+        <Route path="/organizer/profile" element={<OrganizerProfile />} />
         <Route path="/admin" element={<Admin />} />
         <Route path="/admin/requests/create" element={<CreateRequest />} />
         <Route path="/admin/requests/:requestId" element={<RequestDetails />} />

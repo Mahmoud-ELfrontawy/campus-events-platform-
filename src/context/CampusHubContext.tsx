@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
-import { loadCampusHubData, saveCampusHubData } from "../services/localStorageService";
+import { defaultOrganizerProfile, loadCampusHubData, saveCampusHubData, type OrganizerProfile } from "../services/localStorageService";
 import type { CampusEvent, EventInput } from "../types/event.types";
 import type { CampusRequest, RequestInput, RequestStatus } from "../types/request.types";
 import { createId, createRequestId } from "../utils/ids";
@@ -15,8 +15,11 @@ type ToastMessage = { id: number; message: string; kind: ToastKind };
 interface CampusHubContextValue {
   events: CampusEvent[];
   requests: CampusRequest[];
+  organizerProfile: OrganizerProfile;
+  updateOrganizerProfile: (profile: OrganizerProfile) => void;
   createEvent: (input: EventInput) => CampusEvent;
   updateEvent: (id: string, changes: EventInput) => { success: boolean; message: string };
+  setEventStatus: (id: string, status: CampusEvent["status"]) => { success: boolean; message: string };
   createRequest: (input: RequestInput) => CampusRequest;
   updateRequest: (id: string, changes: Partial<Pick<CampusRequest, "title" | "type" | "description" | "relatedEventId" | "attachments">>) => void;
   setRequestStatus: (id: string, status: RequestStatus) => void;
@@ -55,14 +58,14 @@ export function CampusHubProvider({ children }: { children: ReactNode }) {
       id: createId("event"),
       registrations: [],
       organizerId: DEMO_ORGANIZER_ID,
-      organizerName: DEMO_ORGANIZER_NAME,
-      organizerEmail: DEMO_ORGANIZER_EMAIL,
+      organizerName: data.organizerProfile?.name ?? DEMO_ORGANIZER_NAME,
+      organizerEmail: data.organizerProfile?.email ?? DEMO_ORGANIZER_EMAIL,
       createdAt: now,
       updatedAt: now,
     };
     setData((current) => ({ ...current, events: [event, ...current.events] }));
     return event;
-  }, []);
+  }, [data.organizerProfile]);
 
   const updateEvent = useCallback((id: string, changes: EventInput) => {
     const event = data.events.find((item) => item.id === id);
@@ -77,6 +80,17 @@ export function CampusHubProvider({ children }: { children: ReactNode }) {
     }));
     return { success: true, message: "Event changes saved." };
   }, [data.events]);
+
+  const setEventStatus = useCallback((id: string, status: CampusEvent["status"]) => {
+    const event = data.events.find((item) => item.id === id);
+    if (!event || event.organizerId !== DEMO_ORGANIZER_ID) return { success: false, message: "This event is not available to this organizer." };
+    setData((current) => ({ ...current, events: current.events.map((item) => item.id === id ? { ...item, status, registrationAvailable: status === "Published" ? item.registrationAvailable : false, updatedAt: new Date().toISOString() } : item) }));
+    return { success: true, message: status === "Cancelled" ? "Event cancelled." : "Event status updated." };
+  }, [data.events]);
+
+  const updateOrganizerProfile = useCallback((profile: OrganizerProfile) => {
+    setData((current) => ({ ...current, organizerProfile: profile }));
+  }, []);
 
   const createRequest = useCallback((input: RequestInput) => {
     const now = new Date().toISOString();
@@ -157,15 +171,18 @@ export function CampusHubProvider({ children }: { children: ReactNode }) {
   const value = useMemo<CampusHubContextValue>(() => ({
     events: data.events,
     requests: data.requests,
+    organizerProfile: data.organizerProfile ?? defaultOrganizerProfile,
+    updateOrganizerProfile,
     createEvent,
     updateEvent,
+    setEventStatus,
     createRequest,
     updateRequest,
     setRequestStatus,
     addRequestNote,
     registerForEvent,
     notify,
-  }), [data.events, data.requests, createEvent, updateEvent, createRequest, updateRequest, setRequestStatus, addRequestNote, registerForEvent, notify]);
+  }), [data.events, data.requests, data.organizerProfile, createEvent, updateEvent, setEventStatus, updateOrganizerProfile, createRequest, updateRequest, setRequestStatus, addRequestNote, registerForEvent, notify]);
 
   return (
     <CampusHubContext.Provider value={value}>

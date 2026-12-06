@@ -5,7 +5,7 @@ const links = [
   { to: "/", label: "Home", end: true },
   { to: "/events", label: "Explore events" },
   { to: "/my-registrations", label: "My registrations" },
-  { to: "/organizer", label: "Organizer" },
+  { to: "/organizer/dashboard", label: "Organizer" },
   { to: "/admin/requests", label: "Admin requests" },
 ];
 
