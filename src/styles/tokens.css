@@ -1,0 +1,23 @@
+:root {
+  font-family: Inter, Cairo, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #202A3B;
+  background: #F5F7FB;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --campus-navy: #142B5B;
+  --campus-blue: #2454A6;
+  --campus-cyan: #42B8C9;
+  --campus-page: #F5F7FB;
+  --campus-surface: #FFFFFF;
+  --campus-text: #202A3B;
+  --campus-muted: #667085;
+  --campus-border: #E2E8F0;
+  --campus-success: #16856B;
+  --campus-warning: #D97706;
+  --campus-danger: #D64545;
+  --campus-purple: #7057C8;
+  --radius-card: 1rem;
+  --radius-control: 0.625rem;
+  --shadow-card: 0 6px 20px rgb(20 43 91 / 5%);
+  --shadow-float: 0 20px 60px rgb(20 43 91 / 18%);
+}
