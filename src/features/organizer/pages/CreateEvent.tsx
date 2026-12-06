@@ -5,11 +5,7 @@ import ModuleLayout from "../../../components/ModuleLayout";
 import EventForm from "../components/EventForm";
 import { useCampusHub } from "../../../context/CampusHubContext";
 import type { EventInput, EventStatus } from "../../../types/event.types";
-
-const links = [
-  { to: "/organizer", label: "My events", end: true },
-  { to: "/organizer/events/create", label: "Create event", end: true },
-];
+import { organizerLinks } from "../../../pages/Organizer";
 
 export default function CreateEvent() {
   const { createEvent, notify } = useCampusHub();
@@ -18,13 +14,13 @@ export default function CreateEvent() {
   function save(input: EventInput, status: EventStatus) {
     createEvent({ ...input, status });
     notify(status === "Published" ? "Event published and added to Explore events." : "Event saved as a draft.");
-    navigate("/organizer");
+    navigate("/organizer/events");
   }
 
   return (
-    <ModuleLayout title="Create New Event" subtitle="Create and publish a new campus event for students." links={links}>
-      <Link to="/organizer" className="back-link"><ArrowLeft size={16} /> My events</Link>
-      <EventForm mode="create" onSubmit={save} onCancel={() => navigate("/organizer")} />
+    <ModuleLayout title="Create New Event" subtitle="Create and publish a new campus event for students." links={organizerLinks}>
+      <Link to="/organizer/events" className="back-link"><ArrowLeft size={16} /> My events</Link>
+      <EventForm mode="create" onSubmit={save} onCancel={() => navigate("/organizer/events")} />
     </ModuleLayout>
   );
 }

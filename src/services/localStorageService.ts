@@ -5,7 +5,24 @@ import type { CampusRequest } from "../types/request.types";
 export interface CampusHubData {
   events: CampusEvent[];
   requests: CampusRequest[];
+  organizerProfile?: OrganizerProfile;
 }
+
+export interface OrganizerProfile {
+  name: string;
+  email: string;
+  image: string;
+  department: string;
+  bio: string;
+}
+
+export const defaultOrganizerProfile: OrganizerProfile = {
+  name: "Campus Tech Club",
+  email: "organizer@campus.test",
+  image: "",
+  department: "Student Activities",
+  bio: "Bringing the campus community together through technology, learning, and collaboration.",
+};
 
 const STORAGE_KEY = "campushub-demo-data-v2";
 
@@ -20,7 +37,7 @@ export function loadCampusHubData(): CampusHubData {
     // Use the sample data if local browser storage is unavailable or invalid.
   }
 
-  return { events: demoEvents, requests: demoRequests };
+  return { events: demoEvents, requests: demoRequests, organizerProfile: defaultOrganizerProfile };
 }
 
 export function saveCampusHubData(data: CampusHubData): boolean {
