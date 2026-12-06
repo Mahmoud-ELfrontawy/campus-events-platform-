@@ -1,3 +1,4 @@
+// Page by Mahmoud Mohamed
 import { useMemo, useState } from "react";
 import { Search, SlidersHorizontal } from "lucide-react";
 import EventCard from "../components/EventCard";

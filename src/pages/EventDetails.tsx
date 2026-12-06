@@ -1,3 +1,4 @@
+// Page by Mahmoud Mohamed
 import type { ReactNode } from "react";
 import { useParams, Link } from "react-router-dom";
 import { ArrowLeft, CalendarDays, Clock3, MapPin, Users } from "lucide-react";

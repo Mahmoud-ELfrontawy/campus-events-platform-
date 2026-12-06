@@ -1,3 +1,4 @@
+// Pages by Mahmoud Mohamed: Login and Register
 import { Link } from "react-router-dom";
 import PageHeading from "../components/PageHeading";
 
