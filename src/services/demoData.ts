@@ -1,4 +1,4 @@
-import type { CampusEvent } from "../types/event.types";
+import type { CampusEvent, EventRegistration } from "../types/event.types";
 import type { CampusRequest } from "../types/request.types";
 
 const iso = (value: string) => new Date(value).toISOString();
@@ -19,12 +19,6 @@ export const demoEvents: CampusEvent[] = [
     location: "Main Auditorium",
     capacity: 120,
     registrationAvailable: true,
-    registrations: [
-      { id: "reg-1001", studentName: "Mariam Hassan", email: "mariam.hassan@campus.test", studentId: "ST-20418", registeredAt: iso("2026-12-01T10:15:00Z"), status: "Confirmed" },
-      { id: "reg-1002", studentName: "Omar Adel", email: "omar.adel@campus.test", studentId: "ST-19702", registeredAt: iso("2026-12-02T12:40:00Z"), status: "Confirmed" },
-      { id: "reg-1003", studentName: "Lina Samir", email: "lina.samir@campus.test", studentId: "ST-21555", registeredAt: iso("2026-12-04T08:20:00Z"), status: "Pending" },
-      { id: "reg-1004", studentName: "Demo Student", email: "student@campus.test", studentId: "ST-DEMO-001", registeredAt: iso("2026-12-05T08:20:00Z"), status: "Confirmed" },
-    ],
     status: "Published",
     organizerId: "organizer-demo",
     organizerName: "Campus Tech Club",
@@ -47,7 +41,6 @@ export const demoEvents: CampusEvent[] = [
     location: "Innovation Hub · Room 204",
     capacity: 60,
     registrationAvailable: true,
-    registrations: [],
     status: "Published",
     organizerId: "organizer-careers",
     organizerName: "Career Center",
@@ -70,7 +63,6 @@ export const demoEvents: CampusEvent[] = [
     meetingUrl: "https://campus.test/events/art-night",
     capacity: 90,
     registrationAvailable: false,
-    registrations: [],
     status: "Draft",
     organizerId: "organizer-other",
     organizerName: "Arts Society",
@@ -78,6 +70,13 @@ export const demoEvents: CampusEvent[] = [
     createdAt: iso("2026-12-03T11:00:00Z"),
     updatedAt: iso("2026-12-03T11:00:00Z"),
   },
+];
+
+export const demoRegistrations: EventRegistration[] = [
+  { id: "reg-1001", eventId: "event-tech-summit", studentName: "Mariam Hassan", email: "mariam.hassan@campus.test", studentId: "ST-20418", registeredAt: iso("2026-12-01T10:15:00Z"), status: "Confirmed" },
+  { id: "reg-1002", eventId: "event-tech-summit", studentName: "Omar Adel", email: "omar.adel@campus.test", studentId: "ST-19702", registeredAt: iso("2026-12-02T12:40:00Z"), status: "Confirmed" },
+  { id: "reg-1003", eventId: "event-tech-summit", studentName: "Lina Samir", email: "lina.samir@campus.test", studentId: "ST-21555", registeredAt: iso("2026-12-04T08:20:00Z"), status: "Pending" },
+  { id: "reg-1004", eventId: "event-tech-summit", studentName: "Demo Student", email: "student@campus.test", studentId: "ST-DEMO-001", registeredAt: iso("2026-12-05T08:20:00Z"), status: "Confirmed" },
 ];
 
 export const demoRequests: CampusRequest[] = [

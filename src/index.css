@@ -7,3 +7,77 @@
 @import "./styles/organizer.css";
 @import "./styles/organizer-pages.css";
 @import "./styles/admin.css";
+@import "./styles/student.css";
+
+html[dir="rtl"] body { font-family: "Cairo", "Segoe UI", Tahoma, Arial, sans-serif; }
+html[dir="rtl"] input,
+html[dir="rtl"] textarea,
+html[dir="rtl"] select { text-align: right; }
+html[dir="rtl"] .brand,
+html[dir="rtl"] .site-nav__user,
+html[dir="rtl"] .site-nav__logout,
+html[dir="rtl"] .appearance-language-button { flex-direction: row-reverse; }
+html[dir="rtl"] .request-toolbar__search-icon,
+html[dir="rtl"] .attendee-search__icon,
+html[dir="rtl"] .admin-event-search > svg,
+html[dir="rtl"] .organizer-filter-search > svg { right: 0.75rem; left: auto; }
+html[dir="rtl"] .request-toolbar__search .field__control,
+html[dir="rtl"] .attendee-search .field__control,
+html[dir="rtl"] .admin-event-search .field__control,
+html[dir="rtl"] .organizer-filter-search .field__control { padding-right: 2.35rem; padding-left: 0.75rem; }
+html[dir="rtl"] .request-history { border-right: 1px solid var(--campus-border); border-left: 0; padding-right: 1rem; padding-left: 0; }
+html[dir="rtl"] .request-history__dot { right: -1.35rem; left: auto; }
+html[dir="rtl"] .request-detail-card__timestamps { text-align: left; }
+
+html[dir="rtl"] .site-nav__links { direction: rtl; }
+html[dir="rtl"] .demo-pill { margin-right: 0.25rem; margin-left: 0; }
+html[dir="rtl"] .toast { right: auto; left: 1.25rem; }
+html[dir="rtl"] .event-filters__search-icon,
+html[dir="rtl"] .event-filters__custom-date > svg,
+html[dir="rtl"] .organizer-search__icon,
+html[dir="rtl"] .organizer-filter-search > svg { right: 0.75rem; left: auto; }
+html[dir="rtl"] .event-filters__search .field__control { padding-right: 2.6rem; padding-left: 0.75rem; }
+html[dir="rtl"] .event-filters__custom-date .field__control { padding-right: 2.2rem; padding-left: 0.75rem; }
+html[dir="rtl"] .organizer-search .field__control { padding-right: 2.6rem; padding-left: 0.75rem; }
+html[dir="rtl"] .organizer-filter-search .field__control { padding-right: 2rem; padding-left: 0.6rem; }
+html[dir="rtl"] .event-card__status,
+html[dir="rtl"] .event-detail__cover-badges { right: 0.75rem; left: auto; }
+html[dir="rtl"] .event-card__logo,
+html[dir="rtl"] .event-detail__logo { right: auto; left: 0.75rem; }
+html[dir="rtl"] .auth-password .field__control { padding-right: 0.75rem; padding-left: 2.8rem; }
+html[dir="rtl"] .auth-password__toggle { right: auto; left: 0.35rem; }
+html[dir="rtl"] .student-avatar__edit { right: auto; left: 0; }
+html[dir="rtl"] .student-preference input { right: auto; left: 0; }
+html[dir="rtl"] .student-preference__switch::after { right: 0.15rem; left: auto; }
+html[dir="rtl"] .student-preference input:checked + .student-preference__switch::after { transform: translateX(-1.15rem); }
+html[dir="rtl"] .upload-gallery__remove { right: auto; left: 0.3rem; }
+html[dir="rtl"] .admin-profile-card__badge { margin-right: auto; margin-left: 0; }
+html[dir="rtl"] .request-table,
+html[dir="rtl"] .admin-event-table,
+html[dir="rtl"] .attendee-table,
+html[dir="rtl"] .organizer-events-table { text-align: right; }
+html[dir="rtl"] .request-table__align-right,
+html[dir="rtl"] .attendee-table__align-right { text-align: left; }
+html[dir="rtl"] .organizer-events-table th:first-child,
+html[dir="rtl"] .organizer-events-table td:first-child { padding-right: 1rem; padding-left: 0.7rem; }
+html[dir="rtl"] .field__counter { text-align: left; }
+html[dir="rtl"] input[type="email"],
+html[dir="rtl"] input[type="url"],
+html[dir="rtl"] input[type="time"],
+html[dir="rtl"] input[type="date"],
+html[dir="rtl"] input[type="number"] { direction: ltr; text-align: left; }
+
+html[data-theme="dark"] .brand,
+html[data-theme="dark"] .site-nav__user { color: var(--campus-text); }
+html[data-theme="dark"] .site-nav__link:hover,
+html[data-theme="dark"] .site-nav__link.is-active { background: color-mix(in srgb, var(--campus-blue) 16%, transparent); }
+html[data-theme="dark"] .student-welcome__button,
+html[data-theme="dark"] .organizer-welcome .button { background: var(--campus-surface); color: var(--campus-text); }
+html[data-theme="dark"] .student-welcome__button:hover,
+html[data-theme="dark"] .organizer-welcome .button:hover { background: var(--campus-surface-hover); }
+html[data-theme="dark"] .student-avatar__edit { border-color: var(--campus-border); }
+
+@media (max-width: 480px) {
+  html[dir="rtl"] .event-detail__cover-badges { right: 0.75rem; left: auto; }
+  html[dir="rtl"] .event-detail__logo { right: auto; left: 0.75rem; }
+}

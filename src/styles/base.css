@@ -2,8 +2,8 @@
 *::before,
 *::after { box-sizing: border-box; }
 
-html { min-width: 320px; scroll-behavior: smooth; }
-body { min-width: 320px; min-height: 100vh; margin: 0; background: var(--campus-page); color: var(--campus-text); font-size: 15px; line-height: 1.5; }
+html { min-width: 320px; scroll-behavior: smooth; background: var(--campus-page); }
+body { min-width: 320px; min-height: 100vh; margin: 0; background: var(--campus-page); color: var(--campus-text); font-size: 15px; line-height: 1.5; transition: background-color 180ms ease, color 180ms ease; }
 button, input, select, textarea { color: inherit; font: inherit; }
 button { cursor: pointer; }
 button:disabled { cursor: not-allowed; }

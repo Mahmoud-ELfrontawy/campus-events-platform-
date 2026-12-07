@@ -1,3 +1,4 @@
+import { tr } from "../../../i18n";
 import { useState, type FormEvent, type ReactNode } from "react";
 import { FileText, Paperclip, X } from "lucide-react";
 import Button from "../../../components/ui/Button";
@@ -48,7 +49,7 @@ export default function RequestForm({ events, initialData = emptyInput, mode, on
       document.getElementById(Object.keys(nextErrors)[0])?.focus();
       return;
     }
-    if (mode === "edit" && !window.confirm("Save these request changes?")) return;
+    if (mode === "edit" && !window.confirm(tr("Save these request changes?"))) return;
     setBusy(true);
     try {
       if (mode === "edit") {
@@ -67,56 +68,56 @@ export default function RequestForm({ events, initialData = emptyInput, mode, on
     <form onSubmit={(event) => void submit(event)} className="request-form" noValidate>
       <div className="form-grid">
         <Field label="Request title" id="title" error={errors.title}>
-          <input id="title" className="field__control" maxLength={120} value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} placeholder="What do you need reviewed?" />
+          <input id="title" className="field__control" maxLength={120} value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} placeholder={tr("What do you need reviewed?")} />
         </Field>
         <Field label="Request type" id="type" error={errors.type}>
           <select id="type" className="field__control" value={form.type} onChange={(e) => setForm({ ...form, type: e.target.value as RequestType })}>
-            {REQUEST_TYPES.map((type) => <option key={type}>{type}</option>)}
+            {REQUEST_TYPES.map((type) => <option key={type} value={type}>{tr(type)}</option>)}
           </select>
         </Field>
-        <label className="field field--wide">Related event <span className="field__optional">(optional)</span>
+        <label className="field field--wide">{tr("Related event")}{" "}<span className="field__optional">{tr("(optional)")}</span>
           <select className="field__control" value={form.relatedEventId ?? ""} onChange={(e) => setForm({ ...form, relatedEventId: e.target.value || undefined })}>
-            <option value="">No related event</option>
-            {events.map((event) => <option key={event.id} value={event.id}>{event.title}</option>)}
+            <option value="">{tr("No related event")}</option>
+            {events.map((event) => <option key={event.id} value={event.id}>{tr(event.title)}</option>)}
           </select>
         </label>
         <Field label="Description" id="description" error={errors.description} wide>
-          <textarea id="description" className="field__control" maxLength={3000} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} placeholder="Include the details the reviewer needs." />
+          <textarea id="description" className="field__control" maxLength={3000} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} placeholder={tr("Include the details the reviewer needs.")} />
           <p className="field__counter">{form.description.length}/3,000</p>
         </Field>
-        {mode === "create" && <label className="field field--wide">Additional note <span className="field__optional">(optional)</span>
-          <textarea className="field__control field__control--compact-textarea" maxLength={1000} value={form.initialNote ?? ""} onChange={(e) => setForm({ ...form, initialNote: e.target.value })} placeholder="Add context for the review team, if needed." />
+        {mode === "create" && <label className="field field--wide">{tr("Additional note")}{" "}<span className="field__optional">{tr("(optional)")}</span>
+          <textarea className="field__control field__control--compact-textarea" maxLength={1000} value={form.initialNote ?? ""} onChange={(e) => setForm({ ...form, initialNote: e.target.value })} placeholder={tr("Add context for the review team, if needed.")} />
           <span className="field__counter">{(form.initialNote ?? "").length}/1,000</span>
         </label>}
       </div>
 
       <section className="attachment-section">
-        <div className="attachment-section__title"><Paperclip size={16} /> Attachments <span className="field__optional">(optional)</span></div>
+        <div className="attachment-section__title"><Paperclip size={16} /> {" "}{tr("Attachments")}{" "}<span className="field__optional">{tr("(optional)")}</span></div>
         <label className="attachment-upload">
           <FileText size={22} />
-          <span className="attachment-upload__title">Choose files</span>
-          <span className="attachment-upload__hint">Images, PDF, DOC, or DOCX · max 3 MB each · browser preview only</span>
+          <span className="attachment-upload__title">{tr("Choose files")}</span>
+          <span className="attachment-upload__hint">{tr("Images, PDF, DOC, or DOCX · max 3 MB each · browser preview only")}</span>
           <input type="file" multiple accept="image/*,.pdf,.doc,.docx" className="sr-only" onChange={(e) => { void addAttachments(e.target.files); e.currentTarget.value = ""; }} />
         </label>
-        {fileError && <p role="alert" className="field__error">{fileError}</p>}
+        {fileError && <p role="alert" className="field__error">{tr(fileError)}</p>}
         {form.attachments.length > 0 && <ul className="attachment-list">
           {form.attachments.map((attachment) => <li key={attachment.id} className="attachment-list__item">
-            {attachment.type.startsWith("image/") ? <img src={attachment.url} alt={`Preview of ${attachment.name}`} className="attachment-list__preview" /> : <FileText size={20} />}
+            {attachment.type.startsWith("image/") ? <img src={attachment.url} alt={tr("Preview of {{name}}", { name: attachment.name })} className="attachment-list__preview" /> : <FileText size={20} />}
             <a className="attachment-list__name" href={attachment.url} target="_blank" rel="noreferrer">{attachment.name}</a>
             <span className="attachment-list__type">{attachment.type.split("/").at(-1)?.toUpperCase()}</span>
-            <button type="button" onClick={() => setForm({ ...form, attachments: form.attachments.filter((item) => item.id !== attachment.id) })} aria-label={`Remove ${attachment.name}`} className="attachment-list__remove"><X size={16} /></button>
+            <button type="button" onClick={() => setForm({ ...form, attachments: form.attachments.filter((item) => item.id !== attachment.id) })} aria-label={tr("Remove {{name}}", { name: attachment.name })} className="attachment-list__remove"><X size={16} /></button>
           </li>)}
         </ul>}
       </section>
 
       <div className="form-actions request-form__actions">
-        <Button type="button" variant="secondary" disabled={busy} onClick={onCancel}>Cancel</Button>
-        <Button type="submit" disabled={busy}>{busy ? "Saving…" : mode === "create" ? "Submit Request" : "Save Request Changes"}</Button>
+        <Button type="button" variant="secondary" disabled={busy} onClick={onCancel}>{tr("Cancel")}</Button>
+        <Button type="submit" disabled={busy}>{busy ? tr("Saving…") : mode === "create" ? tr("Submit Request") : tr("Save Request Changes")}</Button>
       </div>
     </form>
   );
 }
 
 function Field({ label, id, error, children, wide = false }: { label: string; id: string; error?: string; children: ReactNode; wide?: boolean }) {
-  return <div className={`field${wide ? " field--wide" : ""}`}><label htmlFor={id}>{label}</label>{children}{error && <span role="alert" className="field__error">{error}</span>}</div>;
+  return <div className={`field${wide ? " field--wide" : ""}`}><label htmlFor={id}>{tr(label)}</label>{children}{error && <span role="alert" className="field__error">{tr(error)}</span>}</div>;
 }

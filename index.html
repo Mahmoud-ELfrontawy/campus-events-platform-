@@ -5,6 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#F5F7FB" />
     <meta name="description" content="Discover campus events, workshops, and activities." />
+    <script>
+      try {
+        const savedPreference = localStorage.getItem("campushub-theme");
+        const preference = ["light", "dark", "system"].includes(savedPreference) ? savedPreference : "system";
+        const isDark = preference === "dark" || (preference === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.dataset.theme = isDark ? "dark" : "light";
+        document.documentElement.dataset.themePreference = preference;
+        document.documentElement.style.colorScheme = isDark ? "dark" : "light";
+        document.querySelector('meta[name="theme-color"]')?.setAttribute("content", isDark ? "#0B1220" : "#F5F7FB");
+      } catch {
+        document.documentElement.dataset.theme = "light";
+      }
+    </script>
     <title>CampusHub - Campus Events</title>
   </head>
   <body>

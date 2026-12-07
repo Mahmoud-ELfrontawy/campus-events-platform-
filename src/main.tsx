@@ -1,8 +1,10 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
-import App from "./App";
+import LocalizedApp from "./components/LocalizedApp";
 import { CampusHubProvider } from "./context/CampusHubContext";
+import "./i18n";
+import "./utils/theme";
 import "./index.css";
 
 
@@ -16,7 +18,7 @@ createRoot(rootElement).render(
   <StrictMode>
     <BrowserRouter>
       <CampusHubProvider>
-        <App />
+        <LocalizedApp />
       </CampusHubProvider>
     </BrowserRouter>
   </StrictMode>,

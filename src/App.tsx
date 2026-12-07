@@ -12,12 +12,19 @@ import NotFound from "./pages/NotFound";
 import Organizer from "./pages/Organizer";
 import OrganizerMyEvents from "./pages/OrganizerMyEvents";
 import OrganizerProfile from "./pages/OrganizerProfile";
+import RoleRoute from "./components/RoleRoute";
+import StudentDashboard from "./features/student/pages/StudentDashboard";
+import StudentProfilePage from "./features/student/pages/StudentProfile";
+import StudentSettingsPage from "./features/student/pages/StudentSettings";
 import CreateEvent from "./features/organizer/pages/CreateEvent";
 import EditEvent from "./features/organizer/pages/EditEvent";
 import EventAttendees from "./features/organizer/pages/EventAttendees";
 import AdminRequests from "./features/admin/pages/AdminRequests";
 import RequestDetails from "./features/admin/pages/RequestDetails";
 import CreateRequest from "./features/admin/pages/CreateRequest";
+import AdminEvents from "./features/admin/pages/AdminEvents";
+import AdminProfile from "./features/admin/pages/AdminProfile";
+import SettingsPage from "./pages/Settings";
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -38,20 +45,29 @@ export default function App() {
         <Route path="/" element={<Home />} />
         <Route path="/events" element={<Events />} />
         <Route path="/events/:id" element={<EventDetails />} />
-        <Route path="/organizer/events/create" element={<CreateEvent />} />
-        <Route path="/organizer/events/:eventId/edit" element={<EditEvent />} />
-        <Route path="/organizer/events/:eventId/attendees" element={<EventAttendees />} />
+        <Route path="/organizer/events/create" element={<RoleRoute role="Organizer"><CreateEvent /></RoleRoute>} />
+        <Route path="/organizer/events/:eventId/edit" element={<RoleRoute role="Organizer"><EditEvent /></RoleRoute>} />
+        <Route path="/organizer/events/:eventId/attendees" element={<RoleRoute role="Organizer"><EventAttendees /></RoleRoute>} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
-        <Route path="/my-registrations" element={<MyRegistrations />} />
-        <Route path="/organizer" element={<Organizer />} />
-        <Route path="/organizer/dashboard" element={<Organizer />} />
-        <Route path="/organizer/events" element={<OrganizerMyEvents />} />
-        <Route path="/organizer/profile" element={<OrganizerProfile />} />
-        <Route path="/admin" element={<Admin />} />
-        <Route path="/admin/requests/create" element={<CreateRequest />} />
-        <Route path="/admin/requests/:requestId" element={<RequestDetails />} />
-        <Route path="/admin/requests" element={<AdminRequests />} />
+        <Route path="/settings" element={<SettingsPage />} />
+        <Route path="/my-registrations" element={<RoleRoute role="Student"><MyRegistrations /></RoleRoute>} />
+        <Route path="/student/registrations" element={<RoleRoute role="Student"><MyRegistrations /></RoleRoute>} />
+        <Route path="/student/dashboard" element={<RoleRoute role="Student"><StudentDashboard /></RoleRoute>} />
+        <Route path="/student/events" element={<RoleRoute role="Student"><Events /></RoleRoute>} />
+        <Route path="/student/events/:eventId" element={<RoleRoute role="Student"><EventDetails /></RoleRoute>} />
+        <Route path="/student/profile" element={<RoleRoute role="Student"><StudentProfilePage /></RoleRoute>} />
+        <Route path="/student/settings" element={<RoleRoute role="Student"><StudentSettingsPage /></RoleRoute>} />
+        <Route path="/organizer" element={<RoleRoute role="Organizer"><Organizer /></RoleRoute>} />
+        <Route path="/organizer/dashboard" element={<RoleRoute role="Organizer"><Organizer /></RoleRoute>} />
+        <Route path="/organizer/events" element={<RoleRoute role="Organizer"><OrganizerMyEvents /></RoleRoute>} />
+        <Route path="/organizer/profile" element={<RoleRoute role="Organizer"><OrganizerProfile /></RoleRoute>} />
+        <Route path="/admin" element={<RoleRoute role="Admin"><Admin /></RoleRoute>} />
+        <Route path="/admin/requests/create" element={<RoleRoute role="Admin"><CreateRequest /></RoleRoute>} />
+        <Route path="/admin/requests/:requestId" element={<RoleRoute role="Admin"><RequestDetails /></RoleRoute>} />
+        <Route path="/admin/requests" element={<RoleRoute role="Admin"><AdminRequests /></RoleRoute>} />
+        <Route path="/admin/events" element={<RoleRoute role="Admin"><AdminEvents /></RoleRoute>} />
+        <Route path="/admin/profile" element={<RoleRoute role="Admin"><AdminProfile /></RoleRoute>} />
         <Route path="*" element={<NotFound />} />
       </Routes>
       <Footer />

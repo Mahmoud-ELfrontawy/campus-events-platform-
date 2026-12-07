@@ -2,14 +2,17 @@ export type EventStatus = "Draft" | "Published" | "Cancelled" | "Completed";
 export type EventType = "Online" | "Offline";
 export type RegistrationStatus = "Confirmed" | "Cancelled" | "Pending";
 
-export interface CampusRegistration {
+export interface EventRegistration {
   id: string;
+  eventId: string;
   studentName: string;
   email: string;
   studentId: string;
   registeredAt: string;
   status: RegistrationStatus;
 }
+
+export type CampusRegistration = EventRegistration;
 
 export interface CampusEvent {
   id: string;
@@ -28,7 +31,6 @@ export interface CampusEvent {
   meetingUrl?: string;
   capacity: number;
   registrationAvailable: boolean;
-  registrations: CampusRegistration[];
   status: EventStatus;
   organizerId: string;
   organizerName: string;
@@ -37,10 +39,13 @@ export interface CampusEvent {
   updatedAt: string;
 }
 
+export interface CampusEventWithRegistrations extends CampusEvent {
+  registrations: EventRegistration[];
+}
+
 export type EventInput = Omit<
   CampusEvent,
   | "id"
-  | "registrations"
   | "organizerId"
   | "organizerName"
   | "organizerEmail"

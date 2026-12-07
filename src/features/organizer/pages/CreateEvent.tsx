@@ -1,4 +1,5 @@
 // Page by Mahmoud Mohamed
+import { tr } from "../../../i18n";
 import { ArrowLeft } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import ModuleLayout from "../../../components/ModuleLayout";
@@ -18,8 +19,8 @@ export default function CreateEvent() {
   }
 
   return (
-    <ModuleLayout title="Create New Event" subtitle="Create and publish a new campus event for students." links={organizerLinks}>
-      <Link to="/organizer/events" className="back-link"><ArrowLeft size={16} /> My events</Link>
+    <ModuleLayout title={"Create New Event"} subtitle="Create and publish a new campus event for students." links={organizerLinks}>
+      <Link to="/organizer/events" className="back-link"><ArrowLeft size={16} /> {" "}{tr("My events")}</Link>
       <EventForm mode="create" onSubmit={save} onCancel={() => navigate("/organizer/events")} />
     </ModuleLayout>
   );

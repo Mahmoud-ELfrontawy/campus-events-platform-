@@ -1,0 +1,260 @@
+.student-welcome {
+  display: flex;
+  min-height: 12rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: linear-gradient(115deg, var(--campus-navy), #2454a6);
+  color: white;
+}
+.student-welcome__copy { max-width: 38rem; }
+.student-welcome__eyebrow,
+.student-profile-form__eyebrow {
+  color: var(--campus-cyan);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+.student-welcome__eyebrow { color: #8adbe3; }
+.student-welcome h2 { margin: 0.45rem 0; font-size: clamp(1.4rem, 3vw, 1.9rem); letter-spacing: -0.025em; }
+.student-welcome p { max-width: 32rem; margin: 0 0 1.1rem; color: rgb(255 255 255 / 76%); font-size: 0.875rem; line-height: 1.55; }
+.student-welcome__button { background: var(--campus-surface); color: var(--campus-navy); }
+.student-welcome__button:hover { background: var(--campus-surface-hover); }
+.student-avatar {
+  position: relative;
+  display: grid;
+  width: 5.5rem;
+  height: 5.5rem;
+  flex: 0 0 auto;
+  overflow: hidden;
+  place-items: center;
+  border: 3px solid rgb(255 255 255 / 38%);
+  border-radius: 50%;
+  background: rgb(255 255 255 / 15%);
+  color: white;
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+.student-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.student-avatar__edit { position: absolute; right: 0; bottom: 0; display: grid; width: 1.6rem; height: 1.6rem; place-items: center; border: 2px solid var(--campus-navy); border-radius: 50%; background: var(--campus-surface); color: var(--campus-blue); }
+
+.student-stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; margin-top: 1rem; }
+.student-stat-card { display: flex; min-width: 0; align-items: flex-start; gap: 0.75rem; border: 1px solid var(--campus-border); border-radius: var(--radius-card); padding: 1rem; background: var(--campus-surface); box-shadow: var(--shadow-card); }
+.student-stat-card__icon { display: grid; width: 2.4rem; height: 2.4rem; flex: 0 0 auto; place-items: center; border-radius: 0.75rem; }
+.student-stat-card__icon--blue { background: var(--campus-soft-blue); color: var(--campus-blue); }
+.student-stat-card__icon--cyan { background: var(--campus-soft-cyan); color: var(--campus-cyan-strong); }
+.student-stat-card__icon--purple { background: var(--campus-soft-purple); color: var(--campus-purple); }
+.student-stat-card__icon--amber { background: var(--campus-soft-amber); color: var(--campus-warning); }
+.student-stat-card__label { margin: 0; color: var(--campus-muted); font-size: 0.72rem; line-height: 1.35; }
+.student-stat-card__value { margin: 0.25rem 0 0; color: var(--campus-text); font-size: 1.45rem; font-weight: 700; line-height: 1.1; }
+.student-stat-card__detail { margin: 0.3rem 0 0; color: var(--campus-muted); font-size: 0.64rem; }
+
+.student-section { margin-top: 1.6rem; }
+.student-section__heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 0.85rem; }
+.student-section__heading h2 { margin: 0; color: var(--campus-text); font-size: 1.05rem; }
+.student-section__heading p { margin: 0.2rem 0 0; color: var(--campus-muted); font-size: 0.78rem; }
+.student-section__heading > .text-link { display: inline-flex; align-items: center; gap: 0.3rem; white-space: nowrap; }
+.student-event-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.85rem; }
+.student-event-card,
+.student-recommend-card { min-width: 0; overflow: hidden; border: 1px solid var(--campus-border); border-radius: var(--radius-card); background: var(--campus-surface); box-shadow: var(--shadow-card); }
+.student-event-card__image,
+.student-recommend-card__image { display: grid; height: 9rem; overflow: hidden; place-items: center; background: var(--campus-placeholder); color: var(--campus-blue); font-size: 2rem; font-weight: 700; }
+.student-event-card__image img,
+.student-recommend-card__image img { width: 100%; height: 100%; object-fit: cover; transition: transform 180ms ease; }
+.student-event-card:hover .student-event-card__image img,
+.student-recommend-card:hover .student-recommend-card__image img { transform: scale(1.03); }
+.student-event-card__body,
+.student-recommend-card__body { padding: 0.9rem; }
+.student-event-card__top { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.student-event-card__category { color: var(--campus-blue); font-size: 0.7rem; font-weight: 700; }
+.student-event-card h3,
+.student-recommend-card h3 { margin: 0.55rem 0 0.75rem; color: var(--campus-text); font-size: 0.94rem; line-height: 1.4; }
+.student-event-card h3 a,
+.student-recommend-card h3 a { color: inherit; }
+.student-event-card__body > p { display: flex; align-items: center; gap: 0.45rem; margin: 0.45rem 0; overflow: hidden; color: var(--campus-muted); font-size: 0.74rem; text-overflow: ellipsis; white-space: nowrap; }
+.student-event-card__body > p svg { flex: 0 0 auto; color: var(--campus-blue); }
+.student-event-card__action { display: flex; justify-content: center; margin-top: 0.8rem; border: 1px solid var(--campus-border); border-radius: var(--radius-control); padding: 0.55rem; color: var(--campus-blue); font-size: 0.78rem; font-weight: 650; }
+.student-event-card__action:hover { background: var(--campus-surface-hover); }
+.student-recommended-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.85rem; }
+.student-recommend-card__description { display: -webkit-box; min-height: 2.55rem; overflow: hidden; margin: -0.35rem 0 0.8rem; color: var(--campus-muted); font-size: 0.75rem; line-height: 1.5; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.student-recommend-card__facts { display: grid; gap: 0.4rem; color: var(--campus-muted); font-size: 0.7rem; }
+.student-recommend-card__facts span { display: flex; min-width: 0; align-items: center; gap: 0.4rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.student-recommend-card__facts svg { flex: 0 0 auto; color: var(--campus-blue); }
+.student-recommend-card__action { display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; margin-top: 0.8rem; border-top: 1px solid var(--campus-border); padding-top: 0.7rem; color: var(--campus-blue); font-size: 0.78rem; font-weight: 650; }
+
+.student-dashboard-columns { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(15rem, 0.8fr); align-items: start; gap: 0.85rem; }
+.student-section--contained,
+.student-quick-actions { min-width: 0; border: 1px solid var(--campus-border); border-radius: var(--radius-card); padding: 1rem; background: var(--campus-surface); box-shadow: var(--shadow-card); }
+.student-schedule { display: grid; gap: 0.1rem; margin: 0; padding: 0; list-style: none; }
+.student-schedule li { display: flex; align-items: center; gap: 0.75rem; border-top: 1px solid var(--campus-border); padding: 0.7rem 0; }
+.student-schedule__date { display: grid; width: 2.75rem; height: 2.9rem; flex: 0 0 auto; align-content: center; justify-items: center; border-radius: 0.7rem; background: var(--campus-soft-blue); color: var(--campus-blue); }
+.student-schedule__date strong { font-size: 1rem; line-height: 1; }
+.student-schedule__date span { margin-top: 0.2rem; font-size: 0.65rem; text-transform: uppercase; }
+.student-schedule__details { display: grid; min-width: 0; gap: 0.2rem; }
+.student-schedule__details a { overflow: hidden; color: var(--campus-text); font-size: 0.8rem; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
+.student-schedule__details span { overflow: hidden; color: var(--campus-muted); font-size: 0.68rem; text-overflow: ellipsis; white-space: nowrap; }
+.student-muted-note { margin: 0; color: var(--campus-muted); font-size: 0.78rem; }
+.student-quick-actions > .student-section__heading > svg { color: var(--campus-blue); }
+.student-quick-actions > a { display: flex; align-items: center; gap: 0.65rem; border-top: 1px solid var(--campus-border); padding: 0.75rem 0; }
+.student-quick-actions > a > span:nth-child(2) { display: grid; min-width: 0; flex: 1; gap: 0.18rem; }
+.student-quick-actions strong { color: var(--campus-text); font-size: 0.76rem; }
+.student-quick-actions small { color: var(--campus-muted); font-size: 0.66rem; }
+.student-quick-actions > a > svg { flex: 0 0 auto; color: var(--campus-muted); }
+.student-quick-actions__icon { display: grid; width: 2.1rem; height: 2.1rem; flex: 0 0 auto; place-items: center; border-radius: 0.65rem; }
+.student-quick-actions__icon--blue { background: var(--campus-soft-blue); color: var(--campus-blue); }
+.student-quick-actions__icon--cyan { background: var(--campus-soft-cyan); color: var(--campus-cyan-strong); }
+.student-quick-actions__icon--purple { background: var(--campus-soft-purple); color: var(--campus-purple); }
+.student-demo-note { margin: 1rem 0 0; color: var(--campus-muted); font-size: 0.68rem; }
+
+.student-profile-form,
+.student-settings-panel,
+.student-settings-account { border: 1px solid var(--campus-border); border-radius: var(--radius-card); padding: clamp(1rem, 3vw, 1.5rem); background: var(--campus-surface); box-shadow: var(--shadow-card); }
+.student-profile-form__heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--campus-border); padding-bottom: 1.15rem; }
+.student-profile-form__eyebrow { color: var(--campus-blue); }
+.student-profile-form__heading h2,
+.student-settings-panel__heading h2 { margin: 0.25rem 0; color: var(--campus-text); font-size: 1.15rem; }
+.student-profile-form__heading p,
+.student-settings-panel__heading p { margin: 0; color: var(--campus-muted); font-size: 0.8rem; line-height: 1.5; }
+.student-profile-photo { position: relative; display: grid; width: 5.25rem; height: 5.25rem; flex: 0 0 auto; overflow: hidden; place-items: center; border: 1px solid var(--campus-border); border-radius: 50%; background: var(--campus-page); color: var(--campus-blue); }
+.student-profile-photo img { width: 100%; height: 100%; object-fit: cover; }
+.student-profile-photo > svg { position: absolute; }
+.student-profile-photo span { position: absolute; bottom: 0.2rem; display: inline-flex; align-items: center; gap: 0.2rem; border-radius: 999px; padding: 0.12rem 0.32rem; background: rgb(20 43 91 / 80%); color: white; font-size: 0.5rem; }
+.student-profile-photo-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 0.65rem; padding-top: 0.85rem; }
+.student-profile-photo-tools > span { color: var(--campus-muted); font-size: 0.68rem; }
+.student-photo-upload { position: relative; overflow: hidden; }
+.student-photo-upload input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.student-photo-remove { display: inline-flex; min-height: 2.5rem; align-items: center; gap: 0.35rem; border: 0; border-radius: var(--radius-control); padding: 0.4rem 0.65rem; background: transparent; color: var(--campus-danger); font-size: 0.78rem; font-weight: 600; }
+.student-photo-remove:hover { background: var(--campus-soft-red); }
+.student-profile-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; padding-block: 1.15rem; }
+.student-profile-fields .field--wide { grid-column: 1 / -1; }
+.student-profile-bio { min-height: 7rem; resize: vertical; }
+.student-profile-identity { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; border: 1px solid var(--campus-border); border-radius: 0.75rem; padding: 0.9rem; background: var(--campus-surface-alt); }
+.student-profile-identity div { display: grid; gap: 0.2rem; }
+.student-profile-identity span { color: var(--campus-muted); font-size: 0.68rem; }
+.student-profile-identity strong { color: var(--campus-text); font-size: 0.8rem; overflow-wrap: anywhere; }
+.student-profile-identity p { grid-column: 1 / -1; margin: 0; color: var(--campus-muted); font-size: 0.68rem; }
+.student-profile-form__footer,
+.student-settings-footer { display: flex; align-items: center; justify-content: space-between; gap: 1rem; border-top: 1px solid var(--campus-border); padding-top: 1rem; }
+.student-profile-form__footer p,
+.student-settings-footer p { margin: 0; color: var(--campus-muted); font-size: 0.7rem; line-height: 1.45; }
+.student-profile-form__footer > div { display: flex; gap: 0.5rem; }
+
+.student-settings-account { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0.8rem; margin-bottom: 1rem; }
+.student-settings-account__icon { display: grid; width: 2.75rem; height: 2.75rem; place-items: center; border-radius: 0.8rem; background: var(--campus-soft-blue); color: var(--campus-blue); }
+.student-settings-account__eyebrow { color: var(--campus-blue); font-size: 0.64rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.student-settings-account h2 { margin: 0.1rem 0; color: var(--campus-text); font-size: 0.95rem; }
+.student-settings-account p { margin: 0; color: var(--campus-muted); font-size: 0.75rem; }
+.student-settings-account__role { border-radius: 999px; padding: 0.3rem 0.6rem; background: var(--campus-soft-green); color: var(--campus-success); font-size: 0.68rem; font-weight: 700; }
+.student-settings-account dl { display: flex; grid-column: 2 / -1; flex-wrap: wrap; gap: 1.5rem; margin: 0.15rem 0 0; }
+.student-settings-account dl div { display: grid; gap: 0.15rem; }
+.student-settings-account dt { color: var(--campus-muted); font-size: 0.65rem; }
+.student-settings-account dd { margin: 0; color: var(--campus-text); font-size: 0.72rem; font-weight: 600; }
+.student-settings-panel__heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.student-settings-panel__heading > svg { color: var(--campus-blue); }
+.student-preference-list { margin-top: 1rem; border-top: 1px solid var(--campus-border); }
+.student-preference { position: relative; display: flex; align-items: center; gap: 0.75rem; border-bottom: 1px solid var(--campus-border); padding: 0.9rem 0; cursor: pointer; }
+.student-preference__icon { display: grid; width: 2.25rem; height: 2.25rem; flex: 0 0 auto; place-items: center; border-radius: 0.7rem; background: var(--campus-soft-neutral); color: var(--campus-blue); }
+.student-preference__copy { display: grid; min-width: 0; flex: 1; gap: 0.2rem; }
+.student-preference__copy strong { color: var(--campus-text); font-size: 0.8rem; }
+.student-preference__copy small { color: var(--campus-muted); font-size: 0.69rem; line-height: 1.4; }
+.student-preference input { position: absolute; right: 0; width: 2.8rem; height: 1.6rem; opacity: 0; cursor: pointer; }
+.student-preference__switch { position: relative; width: 2.55rem; height: 1.4rem; flex: 0 0 auto; border-radius: 999px; background: var(--campus-border); transition: background 150ms ease; }
+.student-preference__switch::after { position: absolute; top: 0.15rem; left: 0.15rem; width: 1.1rem; height: 1.1rem; border-radius: 50%; background: var(--campus-surface); box-shadow: 0 1px 3px rgb(20 43 91 / 20%); content: ""; transition: transform 150ms ease; }
+.student-preference input:checked + .student-preference__switch { background: var(--campus-blue); }
+.student-preference input:checked + .student-preference__switch::after { transform: translateX(1.15rem); }
+.student-preference input:focus-visible + .student-preference__switch { outline: 3px solid rgb(66 184 201 / 40%); outline-offset: 2px; }
+.student-settings-footer { margin-top: 0.2rem; }
+
+.appearance-settings-panel { margin-bottom: 1rem; border: 1px solid var(--campus-border); border-radius: var(--radius-card); padding: clamp(1rem, 3vw, 1.35rem); background: var(--campus-surface); box-shadow: var(--shadow-card); }
+.appearance-settings-panel__heading { display: flex; align-items: flex-start; gap: 0.85rem; border-bottom: 1px solid var(--campus-border); padding-bottom: 1rem; }
+.appearance-settings-panel__icon { display: grid; width: 2.6rem; height: 2.6rem; flex: 0 0 auto; place-items: center; border-radius: 0.8rem; background: var(--campus-soft-blue); color: var(--campus-blue); }
+.appearance-settings-panel__eyebrow { margin: 0 0 0.15rem; color: var(--campus-blue); font-size: 0.65rem; font-weight: 750; letter-spacing: 0.08em; text-transform: uppercase; }
+.appearance-settings-panel__heading h2 { margin: 0; color: var(--campus-text); font-size: 1rem; }
+.appearance-settings-panel__heading p:last-child { margin: 0.25rem 0 0; color: var(--campus-muted); font-size: 0.75rem; line-height: 1.5; }
+.appearance-settings-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--campus-border); padding-block: 1rem; }
+.appearance-settings-row__copy h3 { margin: 0; color: var(--campus-text); font-size: 0.82rem; font-weight: 700; }
+.appearance-settings-row__copy p { margin: 0.2rem 0 0; color: var(--campus-muted); font-size: 0.7rem; line-height: 1.45; }
+.appearance-language-button { display: inline-flex; min-height: 2.5rem; flex: 0 0 auto; align-items: center; justify-content: center; gap: 0.45rem; border: 1px solid var(--campus-border); border-radius: var(--radius-control); padding: 0.5rem 0.8rem; background: var(--campus-surface); color: var(--campus-blue); font-size: 0.8rem; font-weight: 700; transition: border-color 150ms ease, background-color 150ms ease, transform 150ms ease; }
+.appearance-language-button:hover { transform: translateY(-1px); border-color: var(--campus-blue); background: var(--campus-soft-blue); }
+.appearance-settings-theme { padding-top: 1rem; }
+.appearance-theme-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.65rem; margin-top: 0.75rem; }
+.appearance-theme-option { display: flex; min-width: 0; align-items: flex-start; gap: 0.65rem; border: 1px solid var(--campus-border); border-radius: 0.75rem; padding: 0.75rem; background: var(--campus-surface); color: var(--campus-text); text-align: start; transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease; }
+.appearance-theme-option:hover { border-color: var(--campus-blue); }
+.appearance-theme-option.is-selected { border-color: var(--campus-blue); background: var(--campus-soft-blue); box-shadow: 0 0 0 2px color-mix(in srgb, var(--campus-blue) 13%, transparent); }
+.appearance-theme-option__icon { display: grid; width: 2rem; height: 2rem; flex: 0 0 auto; place-items: center; border-radius: 0.6rem; background: var(--campus-page); color: var(--campus-blue); }
+.appearance-theme-option__copy { display: grid; min-width: 0; flex: 1; gap: 0.15rem; }
+.appearance-theme-option__copy strong { color: var(--campus-text); font-size: 0.75rem; }
+.appearance-theme-option__copy small { color: var(--campus-muted); font-size: 0.62rem; line-height: 1.4; }
+.appearance-theme-option__radio { display: grid; width: 1rem; height: 1rem; flex: 0 0 auto; place-items: center; border: 1.5px solid var(--campus-muted); border-radius: 50%; margin-top: 0.1rem; }
+.appearance-theme-option.is-selected .appearance-theme-option__radio { border-color: var(--campus-blue); }
+.appearance-theme-option.is-selected .appearance-theme-option__radio::after { width: 0.48rem; height: 0.48rem; border-radius: 50%; background: var(--campus-blue); content: ""; }
+.settings-public-page .appearance-settings-panel { margin-top: 1.25rem; }
+.settings-public-page__note { margin: 0.75rem 0 0; color: var(--campus-muted); font-size: 0.72rem; }
+
+@media (max-width: 600px) {
+  .appearance-settings-row { align-items: flex-start; flex-direction: column; }
+  .appearance-theme-options { grid-template-columns: minmax(0, 1fr); }
+}
+
+.student-registration-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; }
+.student-registrations-panel { overflow: hidden; margin-top: 1.4rem; border: 1px solid var(--campus-border); border-radius: var(--radius-card); background: var(--campus-surface); box-shadow: var(--shadow-card); }
+.student-registrations-panel__heading { display: flex; align-items: center; justify-content: space-between; padding: 1rem 1.1rem 0.8rem; }
+.student-registrations-panel__heading h2 { margin: 0; color: var(--campus-text); font-size: 1rem; }
+.student-registrations-panel__heading p { margin: 0.2rem 0 0; color: var(--campus-muted); font-size: 0.72rem; }
+.student-registration-tabs { display: flex; gap: 0.3rem; overflow-x: auto; border-bottom: 1px solid var(--campus-border); padding: 0 1rem; }
+.student-registration-tabs button { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 0.4rem; border: 0; border-bottom: 2px solid transparent; padding: 0.65rem 0.6rem; background: transparent; color: var(--campus-muted); font-size: 0.75rem; font-weight: 600; }
+.student-registration-tabs button.is-active { border-bottom-color: var(--campus-blue); color: var(--campus-blue); }
+.student-registration-tabs button span { border-radius: 999px; padding: 0.1rem 0.35rem; background: var(--campus-page); color: inherit; font-size: 0.62rem; }
+.student-registrations-list { display: grid; gap: 0.75rem; padding: 1rem; }
+.student-registration-card { display: grid; grid-template-columns: minmax(9rem, 0.35fr) minmax(0, 1fr); overflow: hidden; border: 1px solid var(--campus-border); border-radius: 0.85rem; background: var(--campus-surface); }
+.student-registration-card__image { display: grid; min-height: 12rem; overflow: hidden; place-items: center; background: var(--campus-placeholder); color: var(--campus-blue); font-size: 2.3rem; font-weight: 700; }
+.student-registration-card__image img { width: 100%; height: 100%; min-height: 12rem; object-fit: cover; }
+.student-registration-card__body { display: flex; min-width: 0; flex-direction: column; align-items: flex-start; padding: 1rem; }
+.student-registration-card__top { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.student-registration-card__top > span { color: var(--campus-blue); font-size: 0.67rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.student-registration-card h3 { margin: 0.5rem 0 0; color: var(--campus-text); font-size: 1rem; line-height: 1.4; }
+.student-registration-card h3 a { color: inherit; }
+.student-registration-card__meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.55rem 1rem; width: 100%; margin: 0.8rem 0 0; }
+.student-registration-card__meta span { display: flex; min-width: 0; align-items: center; gap: 0.4rem; overflow: hidden; color: var(--campus-muted); font-size: 0.72rem; text-overflow: ellipsis; white-space: nowrap; }
+.student-registration-card__meta svg { flex: 0 0 auto; color: var(--campus-blue); }
+.student-registration-card__registered { margin: 0.65rem 0 0; color: var(--campus-muted); font-size: 0.67rem; }
+.student-registration-card__actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: auto; padding-top: 0.8rem; }
+.student-registration-card__actions .button { min-height: 2.25rem; padding: 0.45rem 0.7rem; font-size: 0.72rem; }
+.student-registrations-panel > .empty-state { margin: 1rem; }
+
+@media (max-width: 1050px) {
+  .student-stats-grid,
+  .student-registration-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .student-event-grid,
+  .student-recommended-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .student-dashboard-columns { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .student-welcome { min-height: auto; align-items: flex-start; }
+  .student-avatar { width: 3.6rem; height: 3.6rem; font-size: 1.25rem; }
+  .student-stats-grid,
+  .student-event-grid,
+  .student-recommended-grid { grid-template-columns: minmax(0, 1fr); }
+  .student-stat-card { align-items: center; }
+  .student-event-card__image,
+  .student-recommend-card__image { height: 11rem; }
+  .student-section__heading { align-items: flex-start; }
+  .student-profile-fields { grid-template-columns: minmax(0, 1fr); }
+  .student-profile-fields .field--wide { grid-column: auto; }
+  .student-profile-form__footer,
+  .student-settings-footer { align-items: stretch; flex-direction: column; }
+  .student-profile-form__footer > div { display: grid; grid-template-columns: 1fr 1fr; }
+  .student-settings-account { grid-template-columns: auto minmax(0, 1fr); }
+  .student-settings-account__role { grid-column: 2; justify-self: start; }
+  .student-settings-account dl { grid-column: 1 / -1; }
+  .student-registration-card { grid-template-columns: minmax(0, 1fr); }
+  .student-registration-card__image,
+  .student-registration-card__image img { height: 10rem; min-height: 10rem; }
+  .student-registration-card__meta { grid-template-columns: minmax(0, 1fr); }
+}

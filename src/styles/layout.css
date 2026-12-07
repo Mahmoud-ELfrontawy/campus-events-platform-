@@ -1,7 +1,7 @@
 .container-page { width: min(100% - 2rem, 72rem); margin-inline: auto; }
 .page-main { padding-block: 2.75rem; }
 
-.site-header { position: sticky; z-index: 40; top: 0; border-bottom: 1px solid var(--campus-border); background: rgb(255 255 255 / 96%); backdrop-filter: blur(12px); }
+.site-header { position: sticky; z-index: 40; top: 0; border-bottom: 1px solid var(--campus-border); background: color-mix(in srgb, var(--campus-surface) 96%, transparent); backdrop-filter: blur(12px); }
 .site-nav { display: flex; min-height: 4.25rem; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 0.75rem; }
 .brand { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 0.6rem; color: var(--campus-navy); font-size: 1.125rem; font-weight: 700; }
 .brand__mark { display: grid; width: 2.25rem; height: 2.25rem; place-items: center; border-radius: 0.75rem; background: var(--campus-navy); color: white; }
@@ -9,6 +9,9 @@
 .site-nav__link { flex: 0 0 auto; border-radius: var(--radius-control); padding: 0.55rem 0.75rem; color: var(--campus-muted); font-size: 0.875rem; font-weight: 600; transition: background-color 150ms ease, color 150ms ease; }
 .site-nav__link:hover, .site-nav__link.is-active { background: rgb(36 84 166 / 8%); color: var(--campus-blue); }
 .demo-pill { flex: 0 0 auto; margin-left: 0.25rem; border-radius: 999px; padding: 0.5rem 0.75rem; background: var(--campus-page); color: var(--campus-muted); font-size: 0.75rem; font-weight: 600; }
+.site-nav__user { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 0.35rem; padding-inline: 0.6rem; color: var(--campus-navy); font-size: 0.75rem; font-weight: 650; }
+.site-nav__logout { display: inline-flex; flex: 0 0 auto; min-height: 2.25rem; align-items: center; gap: 0.35rem; border: 1px solid var(--campus-border); border-radius: var(--radius-control); padding: 0.4rem 0.65rem; background: var(--campus-surface); color: var(--campus-muted); font-size: 0.75rem; font-weight: 600; }
+.site-nav__logout:hover { border-color: var(--campus-danger-border); background: var(--campus-soft-red); color: var(--campus-danger); }
 .site-footer { border-top: 1px solid var(--campus-border); background: var(--campus-surface); color: var(--campus-muted); font-size: 0.875rem; }
 .site-footer__inner { padding-block: 1.5rem; }
 
