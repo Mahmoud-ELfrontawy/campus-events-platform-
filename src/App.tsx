@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Route, Routes, useLocation } from "react-router-dom";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import Footer from "./components/Footer";
 import Navbar from "./components/Navbar";
 import Admin from "./pages/Admin";
@@ -24,6 +24,7 @@ import RequestDetails from "./features/admin/pages/RequestDetails";
 import CreateRequest from "./features/admin/pages/CreateRequest";
 import AdminEvents from "./features/admin/pages/AdminEvents";
 import AdminProfile from "./features/admin/pages/AdminProfile";
+import AdminEventDetails from "./features/admin/pages/AdminEventDetails";
 import SettingsPage from "./pages/Settings";
 
 function ScrollToTop() {
@@ -62,10 +63,12 @@ export default function App() {
         <Route path="/organizer/dashboard" element={<RoleRoute role="Organizer"><Organizer /></RoleRoute>} />
         <Route path="/organizer/events" element={<RoleRoute role="Organizer"><OrganizerMyEvents /></RoleRoute>} />
         <Route path="/organizer/profile" element={<RoleRoute role="Organizer"><OrganizerProfile /></RoleRoute>} />
-        <Route path="/admin" element={<RoleRoute role="Admin"><Admin /></RoleRoute>} />
+        <Route path="/admin" element={<Navigate to="/admin/dashboard" replace />} />
+        <Route path="/admin/dashboard" element={<RoleRoute role="Admin"><Admin /></RoleRoute>} />
         <Route path="/admin/requests/create" element={<RoleRoute role="Admin"><CreateRequest /></RoleRoute>} />
         <Route path="/admin/requests/:requestId" element={<RoleRoute role="Admin"><RequestDetails /></RoleRoute>} />
         <Route path="/admin/requests" element={<RoleRoute role="Admin"><AdminRequests /></RoleRoute>} />
+        <Route path="/admin/events/:eventId" element={<RoleRoute role="Admin"><AdminEventDetails /></RoleRoute>} />
         <Route path="/admin/events" element={<RoleRoute role="Admin"><AdminEvents /></RoleRoute>} />
         <Route path="/admin/profile" element={<RoleRoute role="Admin"><AdminProfile /></RoleRoute>} />
         <Route path="*" element={<NotFound />} />

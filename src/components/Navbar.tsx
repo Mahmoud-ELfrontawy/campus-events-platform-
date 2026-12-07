@@ -20,7 +20,7 @@ const roleLinks: Record<CampusRole, { to: string; label: string; end?: boolean }
     { to: "/settings", label: "Settings" },
   ],
   Admin: [
-    { to: "/admin", label: "Dashboard", end: true },
+    { to: "/admin/dashboard", label: "Dashboard", end: true },
     { to: "/admin/requests", label: "Requests" },
     { to: "/admin/events", label: "Events management" },
     { to: "/admin/profile", label: "Profile" },

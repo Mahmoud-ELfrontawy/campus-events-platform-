@@ -8,10 +8,17 @@ export interface CampusHubData {
   registrations: EventRegistration[];
   requests: CampusRequest[];
   organizerProfile?: OrganizerProfile;
+  adminProfile?: AdminProfile;
   studentProfile: StudentProfile;
   studentSettings: StudentSettings;
   accounts: StoredAccount[];
   currentUserId: string | null;
+}
+
+export interface AdminProfile {
+  name: string;
+  email: string;
+  image: string;
 }
 
 export interface OrganizerProfile {
@@ -28,6 +35,12 @@ export const defaultOrganizerProfile: OrganizerProfile = {
   image: "",
   department: "Student Activities",
   bio: "Bringing the campus community together through technology, learning, and collaboration.",
+};
+
+export const defaultAdminProfile: AdminProfile = {
+  name: "Admin Team",
+  email: "admin@campus.test",
+  image: "",
 };
 
 export const defaultStudentProfile: StudentProfile = {
@@ -63,6 +76,7 @@ export function loadCampusHubData(): CampusHubData {
           events,
           registrations: Array.isArray(parsed.registrations) ? parsed.registrations : embeddedRegistrations,
           organizerProfile: parsed.organizerProfile ?? defaultOrganizerProfile,
+          adminProfile: parsed.adminProfile ?? defaultAdminProfile,
           studentProfile: parsed.studentProfile ?? defaultStudentProfile,
           studentSettings: parsed.studentSettings ?? defaultStudentSettings,
           accounts: Array.isArray(parsed.accounts) ? parsed.accounts : [],
@@ -79,6 +93,7 @@ export function loadCampusHubData(): CampusHubData {
     registrations: demoRegistrations,
     requests: demoRequests,
     organizerProfile: defaultOrganizerProfile,
+    adminProfile: defaultAdminProfile,
     studentProfile: defaultStudentProfile,
     studentSettings: defaultStudentSettings,
     accounts: [],

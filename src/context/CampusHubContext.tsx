@@ -1,7 +1,7 @@
 import { tr } from "../i18n";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { defaultOrganizerProfile, defaultStudentProfile, defaultStudentSettings, loadCampusHubData, saveCampusHubData, type CampusHubData, type OrganizerProfile } from "../services/localStorageService";
+import { defaultAdminProfile, defaultOrganizerProfile, defaultStudentProfile, defaultStudentSettings, loadCampusHubData, saveCampusHubData, type AdminProfile, type CampusHubData, type OrganizerProfile } from "../services/localStorageService";
 import { createPasswordCredential, getDemoAccounts, normalizeEmail, toCampusUser, verifyPassword } from "../services/authService";
 import { getAvailableSeats, getConfirmedRegistrationCount, getEventRegistrations, registrationBelongsToUser } from "../services/registrationService";
 import type { CampusEvent, CampusEventWithRegistrations, EventInput, EventRegistration } from "../types/event.types";
@@ -23,12 +23,14 @@ interface CampusHubContextValue {
   events: CampusEventWithRegistrations[];
   registrations: EventRegistration[];
   requests: CampusRequest[];
+  users: CampusUser[];
   currentUser: CampusUser | null;
   login: (email: string, password: string) => Promise<ActionResult<CampusUser>>;
   registerStudent: (input: { name: string; email: string; password: string }) => Promise<ActionResult<CampusUser>>;
   logout: () => void;
   organizerProfile: OrganizerProfile;
   updateOrganizerProfile: (profile: OrganizerProfile) => void;
+  updateAdminProfile: (profile: AdminProfile) => void;
   studentProfile: StudentProfile;
   updateStudentProfile: (profile: StudentProfileInput) => void;
   studentSettings: StudentSettings;
@@ -54,7 +56,9 @@ function userFromData(data: CampusHubData, userId: string | null): CampusUser | 
   if (!userId) return null;
   const account = data.accounts.find((item) => item.id === userId);
   if (account) return toCampusUser(account);
-  return getDemoAccounts(data.studentProfile ?? defaultStudentProfile, data.organizerProfile ?? defaultOrganizerProfile).find((item) => item.user.id === userId)?.user ?? null;
+  const demoUser = getDemoAccounts(data.studentProfile ?? defaultStudentProfile, data.organizerProfile ?? defaultOrganizerProfile).find((item) => item.user.id === userId)?.user;
+  if (!demoUser) return null;
+  return demoUser.role === "Admin" ? { ...demoUser, ...(data.adminProfile ?? defaultAdminProfile) } : demoUser;
 }
 
 function studentProfileFromUser(user: CampusUser | null, data: CampusHubData): StudentProfile {
@@ -82,6 +86,13 @@ export function CampusHubProvider({ children }: { children: ReactNode }) {
     setData(next);
   }, []);
   const currentUser = useMemo(() => userFromData(data, data.currentUserId), [data]);
+  const users = useMemo(() => {
+    const demoUsers = getDemoAccounts(data.studentProfile ?? defaultStudentProfile, data.organizerProfile ?? defaultOrganizerProfile)
+      .map(({ user }) => user.role === "Admin" ? { ...user, ...(data.adminProfile ?? defaultAdminProfile) } : user);
+    const storedUsers = data.accounts.map(toCampusUser);
+    const storedIds = new Set(storedUsers.map((user) => user.id));
+    return [...demoUsers.filter((user) => !storedIds.has(user.id)), ...storedUsers];
+  }, [data.accounts, data.studentProfile, data.organizerProfile, data.adminProfile]);
   const studentProfile = useMemo(() => studentProfileFromUser(currentUser, data), [currentUser, data]);
   const events = useMemo<CampusEventWithRegistrations[]>(() => data.events.map((event) => ({
     ...event,
@@ -198,15 +209,41 @@ export function CampusHubProvider({ children }: { children: ReactNode }) {
 
   const setEventStatus = useCallback((id: string, status: CampusEvent["status"]) => {
     const event = data.events.find((item) => item.id === id);
-    if (!event || event.organizerId !== DEMO_ORGANIZER_ID) return { success: false, message: "This event is not available to this organizer." };
-    commitData((current) => ({ ...current, events: current.events.map((item) => item.id === id ? { ...item, status, registrationAvailable: status === "Published" ? item.registrationAvailable : false, updatedAt: new Date().toISOString() } : item) }));
+    const isAdmin = currentUser?.role === "Admin";
+    const isOrganizerOwner = currentUser?.role === "Organizer" && event?.organizerId === DEMO_ORGANIZER_ID;
+    if (!event || (!isAdmin && !isOrganizerOwner)) return { success: false, message: "This event is not available to this account." };
+    if (isAdmin) {
+      const permittedTransitions: Record<CampusEvent["status"], CampusEvent["status"][]> = {
+        Draft: ["Published"],
+        Published: ["Cancelled"],
+        Cancelled: ["Draft"],
+        Completed: [],
+      };
+      if (!permittedTransitions[event.status].includes(status)) return { success: false, message: "This status change is not permitted." };
+      if (status === "Published" && eventHasEnded(event)) return { success: false, message: "Events that have already ended cannot be published." };
+    } else if (status !== "Cancelled") {
+      return { success: false, message: "Organizers can only cancel their own events here." };
+    }
+    const registrationAvailable = status === "Published" && event.status === "Draft"
+      ? getAvailableSeats(event, data.registrations) > 0
+      : status === "Published" && event.registrationAvailable;
+    commitData((current) => ({ ...current, events: current.events.map((item) => item.id === id ? { ...item, status, registrationAvailable, updatedAt: new Date().toISOString() } : item) }));
     return { success: true, message: status === "Cancelled" ? "Event cancelled." : "Event status updated." };
-  }, [data.events, commitData]);
+  }, [currentUser?.role, data.events, data.registrations, commitData]);
 
   const updateOrganizerProfile = useCallback((profile: OrganizerProfile) => {
     if (currentUser?.role !== "Organizer") return;
     commitData((current) => ({ ...current, organizerProfile: profile }));
   }, [currentUser?.role, commitData]);
+
+  const updateAdminProfile = useCallback((profile: AdminProfile) => {
+    if (currentUser?.role !== "Admin") return;
+    commitData((current) => ({
+      ...current,
+      adminProfile: current.currentUserId === "admin-demo" ? profile : current.adminProfile,
+      accounts: current.accounts.map((account) => account.id === current.currentUserId ? { ...account, ...profile, role: account.role } : account),
+    }));
+  }, [currentUser, commitData]);
 
   const updateStudentProfile = useCallback((profile: StudentProfileInput) => {
     if (!currentUser || currentUser.role !== "Student") return;
@@ -345,12 +382,14 @@ export function CampusHubProvider({ children }: { children: ReactNode }) {
     events,
     registrations: data.registrations,
     requests: data.requests,
+    users,
     currentUser,
     login,
     registerStudent,
     logout,
     organizerProfile: data.organizerProfile ?? defaultOrganizerProfile,
     updateOrganizerProfile,
+    updateAdminProfile,
     studentProfile,
     updateStudentProfile,
     studentSettings: data.studentSettings ?? defaultStudentSettings,
@@ -368,7 +407,7 @@ export function CampusHubProvider({ children }: { children: ReactNode }) {
     getConfirmedRegistrationCount: getConfirmedCount,
     getAvailableSeats: getAvailableSeatCount,
     notify,
-  }), [events, data.registrations, data.requests, data.currentUserId, data.accounts, data.organizerProfile, data.studentProfile, data.studentSettings, currentUser, studentProfile, login, registerStudent, logout, updateOrganizerProfile, updateStudentProfile, updateStudentSettings, createEvent, updateEvent, setEventStatus, createRequest, updateRequest, setRequestStatus, addRequestNote, registerForEvent, cancelRegistration, getEventRegistrationList, getConfirmedCount, getAvailableSeatCount, notify]);
+  }), [events, data.registrations, data.requests, data.currentUserId, data.accounts, data.organizerProfile, data.adminProfile, data.studentProfile, data.studentSettings, users, currentUser, studentProfile, login, registerStudent, logout, updateOrganizerProfile, updateAdminProfile, updateStudentProfile, updateStudentSettings, createEvent, updateEvent, setEventStatus, createRequest, updateRequest, setRequestStatus, addRequestNote, registerForEvent, cancelRegistration, getEventRegistrationList, getConfirmedCount, getAvailableSeatCount, notify]);
 
   return (
     <CampusHubContext.Provider value={value}>

@@ -38,5 +38,5 @@ if (typeof document !== "undefined") {
   i18n.on("languageChanged", updateDocumentLanguage);
 }
 
-export const tr = (key: string, options?: Record<string, string | number>) => i18n.t(key, options);
+export const tr = (key: string, options?: Record<string, string | number>) => options ? i18n.t(key, options) : i18n.t(key);
 export default i18n;
